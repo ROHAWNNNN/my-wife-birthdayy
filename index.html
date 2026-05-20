@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY BIRTHDAY MY WIFE</title>
+    <!-- CANVAS CONFETTI LIBRARY FOR PREMIUM EFFECTS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase; /* FORCES EVERYTHING TO BE CAPITAL */
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0b2e 0%, #4c0519 50%, #0f051d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* PREMIUM GLASSMORPHISM NAVIGATION */
+        nav {
+            position: fixed;
+            top: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 10px 20px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        nav button {
+            background: transparent;
+            border: none;
+            color: #ffa6c9;
+            padding: 8px 16px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        nav button.active, nav button:hover {
+            background: #ff2e93;
+            color: #ffffff;
+            box-shadow: 0 0 15px #ff2e93;
+        }
+
+        /* CONTENT SECTIONS */
+        .container {
+            margin-top: 120px;
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TYPOGRAPHY & PREMIUM UI ELEMENTS */
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff2e93, #ff8e53, #ff2e93);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            filter: drop-shadow(0 2px 10px rgba(255,46,147,0.3));
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: #ff8e53;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 700px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        /* BIG ACTION BUTTONS */
+        .btn-premium {
+            background: linear-gradient(45deg, #ff2e93, #ff8e53);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 46, 147, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 46, 147, 0.6);
+        }
+
+        /* TIMELINE DESIGN */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid #ff2e93;
+            margin-bottom: 20px;
+            text-align: left;
+            border-radius: 0 15px 15px 0;
+            transition: 0.3s;
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: #ff8e53;
+            transform: translateX(10px);
+        }
+
+        .timeline-date {
+            font-weight: 900;
+            color: #ff8e53;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        /* GAME STYLING */
+        #game-container {
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            border: 2px solid #ff2e93;
+            background: #0b0314;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: crosshair;
+        }
+
+        #basket {
+            width: 80px;
+            height: 20px;
+            background: #ff8e53;
+            position: absolute;
+            bottom: 10px;
+            left: 210px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ff8e53;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 25px;
+            color: #ff2e93;
+        }
+
+        .score-board {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER DISTANCE BAR */
+        .distance-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            color: #ffa6c9;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 30px;
+            border: 1px solid rgba(255,46,147,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PREMIUM NAVIGATION TABS -->
+    <nav>
+        <button id="btn-home" class="active" onclick="switchPage('home')">MAIN</button>
+        <button id="btn-story" onclick="switchPage('story')">OUR JOURNEY</button>
+        <button id="btn-game" onclick="switchPage('game')">LOVE GAME</button>
+        <button id="btn-letter" onclick="switchPage('letter')">MY VOWS</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- ================= PAGE 1: HOME ================= -->
+        <div id="page-home" class="page active">
+            <h1>HAPPY BIRTHDAY MY BEAUTIFUL WIFE</h1>
+            <h2>24TH MAY IS THE MOST SPECIAL DAY OF MY LIFE</h2>
+            <div class="card">
+                <p>TODAY IS ALL ABOUT YOU. THE WOMAN WHO STARTED AS MY CRUSH, BECAME MY GIRLFRIEND, AND IS NOW FINALLY MY LEGAL WIFE!</p>
+                <p>EVEN THOUGH WE ARE MILES APART RIGHT NOW DUE TO LONG DISTANCE, MY HEART BEATS ONLY FOR YOU IN EVERY SINGLE SECOND.</p>
+            </div>
+            <button class="btn-premium" onclick="celebrate()">CLICK FOR SURPRISE 🎉</button>
+        </div>
+
+        <!-- ================= PAGE 2: STORY ================= -->
+        <div id="page-story" class="page">
+            <h1>OUR BEAUTIFUL JOURNEY</h1>
+            <p>FROM THE CORRIDORS OF 9TH CLASS TO THE HOLY BOND OF NIKKAH</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">YEAR 2022</div>
+                    <p>OUR BAAT CHEET STARTED IN THE 9TH CLASS. WHO KNEW THAT A SIMPLE CONVERSATION WOULD LEAD TO FOREVER!</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-date">14 AUGUST 2025</div>
+                    <p>THE DAY OF LIBERATION AND LOVE! WE FINALLY COMMITTED AND OFFICIALLY ENTERED INTO A RELATIONSHIP.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">THE UPS & DOWNS</div>
+                    <p>WE FOUGHT, WE CRIED, AND WE FACED SO MANY CHALLENGES. BUT OUR LOVE WAS ALWAYS STRONGER THAN ANY FIGHT.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">18 APRIL 2026</div>
+                    <h2 style="font-size:1.2rem; margin:5px 0; color:#ff2e93;">OUR NIKKAH DAY 💍</h2>
+                    <p>THE SIGNING OF A LIFETIME COMPANIONSHIP. YOU FINALLY BECAME MINE FOREVER AND ALWAYS.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: GAME ================= -->
+        <div id="page-game" class="page">
+            <h1>CATCH MY LOVE GAME</h1>
+            <p>CATCH 10 HEARTS TO PROVE HOW MUCH YOU LOVE ME!</p>
+            <div class="score-board">HEARTS CATCHED: <span id="score">0</span></div>
+            
+            <div id="game-container">
+                <div id="basket"></div>
+            </div>
+            <p style="font-size: 0.9rem; color: #ffa6c9;">MOVE YOUR MOUSE OR TOUCH AND DRAG THE ORANGE BAR TO CATCH FALLING HEARTS</p>
+        </div>
+
+        <!-- ================= PAGE 4: LETTER ================= -->
+        <div id="page-letter" class="page">
+            <h1>TO MY FOREVER ONE</h1>
+            <div class="card" style="text-align: left; line-height: 2;">
+                <p>DEAR WIFE,</p>
+                <p>THIS LONG DISTANCE IS TEMPORARY, BUT OUR NIKKAH IS PERMANENT. EVERY SINGLE MOMENT WE APART JUST MAKES ME REALISE HOW MUCH I NEED YOU NEAR ME.</p>
+                <p>THANK YOU FOR STAYING WITH ME THROUGH EVERY SINGLE FIGHT, EVERY UP, AND EVERY DOWN. YOU ARE MY STRENGTH, MY SMILE, AND MY ENTIRE UNIVERSE.</p>
+                <p>I PROMISE TO LOVE YOU, PROTECT YOU, AND CHERISH YOU ALL MY LIFE. HAPPY BIRTHDAY FROM YOUR PROUD HUSBAND.</p>
+                <p style="text-align: right; font-weight: 900; color: #ff2e93; padding: 10px;">~ YOUR HUSBAND ❤️</p>
+            </div>
+            <div class="distance-message">
+                📍 DISTANCE MEANS SO LITTLE WHEN SOMEONE MEANS SO MUCH! 
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FIXED BACKEND JAVASCRIPT -->
+    <script>
+        function switchPage(pageName) {
+            // Hide all pages safely
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active style from navigation buttons
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show current active page
+            const activePage = document.getElementById(`page-${pageName}`);
+            if(activePage) {
+                activePage.classList.add('active');
+            }
+            
+            // Set button styling active
+            const activeButton = document.getElementById(`btn-${pageName}`);
+            if(activeButton) {
+                activeButton.classList.add('active');
+            }
+
+            // Confetti triggers
+            if(pageName === 'home' || pageName === 'letter') {
+                celebrate();
+            }
+
+            // Game trigger controls
+            if(pageName === 'game') {
+                startGame();
+            } else {
+                stopGame();
+            }
+        }
+
+        // premium confetti bursts
+        function celebrate() {
+            var end = Date.now() + (2 * 1000);
+            var colors = ['#ff2e93', '#ff8e53', '#ffffff'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // GAME LOGIC MECHANICS
+        let gameLoop;
+        let heartInterval;
+        let score = 0;
+        const container = document.getElementById('game-container');
+        const basket = document.getElementById('basket');
+        const scoreDisplay = document.getElementById('score');
+
+        // Mouse controller
+        container.addEventListener('mousemove', (e) => {
+            let rect = container.getBoundingClientRect();
+            let relativeX = e.clientX - rect.left;
+            let basketX = relativeX - 40; 
+            if(basketX >= 0 && basketX <= rect.width - 80) {
+                basket.style.left = basketX + 'px';
+            }
+        });
+
+        // Touch mobile controller
+        container.addEventListener('touchmove', (e) => {
+            let rect = container.getBoundingClientRect();
+            let relativeX = e.touches[0].clientX - rect.left;
+            let basketX = relativeX - 40;
+            if(basketX >= 0 && basketX <= rect.width - 80) {
+                basket.style.left = basketX + 'px';
+            }
+        });
+
+        function startGame() {
+            score = 0;
+            scoreDisplay.innerText = score;
+            stopGame(); 
+            heartInterval = setInterval(createHeart, 800);
+            gameLoop = requestAnimationFrame(updateHearts);
+        }
+
+        function stopGame() {
+            clearInterval(heartInterval);
+            cancelAnimationFrame(gameLoop);
+            document.querySelectorAll('.heart').forEach(h => h.remove());
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            heart.style.left = Math.floor(Math.random() * (container.offsetWidth - 30)) + 'px';
+            heart.style.top = '0px';
+            container.appendChild(heart);
+        }
+
+        function updateHearts() {
+            const hearts = document.querySelectorAll('.heart');
+            const basketRect = basket.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+
+            hearts.forEach(heart => {
+                let top = parseInt(heart.style.top);
+                top += 4; 
+                heart.style.top = top + 'px';
+
+                let heartRect = heart.getBoundingClientRect();
+
+                if (
+                    heartRect.bottom >= basketRect.top &&
+                    heartRect.top <= basketRect.bottom &&
+                    heartRect.right >= basketRect.left &&
+                    heartRect.left <= basketRect.right
+                ) {
+                    heart.remove();
+                    score++;
+                    scoreDisplay.innerText = score;
+                    
+                    if(score === 10) {
+                        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                        alert("YOU CAUGHT ALL MY LOVE! I LOVE YOU SO MUCH MY BEAUTIFUL WIFE! ❤️");
+                    }
+                }
+
+                if (top > containerRect.height) {
+                    heart.remove();
+                }
+            });
+
+            gameLoop = requestAnimationFrame(updateHearts);
+        }
+
+        window.onload = () => {
+            celebrate();
+        };
+    </script>
+</body>
+</html>
